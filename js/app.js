@@ -111,7 +111,7 @@ function route() {
   model = models.find((m) => m.id === location.hash.slice(1));
   $('gallery').hidden = !!model;
   $('model').hidden = !model;
-  document.title = model ? `${model.name} · Piega` : 'Piega';
+  document.title = model ? `${model.name} · Kami` : 'Kami';
   // Lo sfondo prende una velatura del colore della carta.
   document.documentElement.style.setProperty('--ground', model ? `color-mix(in oklab, ${model.color} 16%, #f1f3f5)` : '');
   if (!model) {

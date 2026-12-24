@@ -1,4 +1,6 @@
-# Piega
+# Kami
+
+*Kami* (紙) in giapponese significa "carta".
 
 Dieci origami, una piega alla volta. Un sito minimalista: scegli una figura e segui le pieghe animate.
 

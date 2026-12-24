@@ -121,7 +121,7 @@ export const models = [
       { text: 'Piega le due punte verso l’esterno: sono le corna.', folds: both([0, 0], [0.42, -0.26], { top: 1, pick: [0.03, -0.06] }) },
       { text: 'Piega in su solo il primo strato della punta in basso.', folds: [f([0, -1], [0, -0.2], { top: 1 })] },
       { text: 'Piega in su anche la fascia che si è formata.', folds: [f([0, -0.6], [0, -0.4], { top: 1, pick: [0, -0.55] })] },
-      { text: 'Piega dietro l’ultimo strato.', folds: [f([0, -1], [0, 0], { behind: true })] },
+      { text: 'Piega in su l’ultimo strato e infilalo dentro l’elmo.', folds: [f([0, -1], [0, 0], { tuck: true })] },
     ],
     done: 'Con un foglio di giornale quadrato puoi indossarlo.',
   },

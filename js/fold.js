@@ -120,6 +120,9 @@ export function split(faces, fold) {
   return { ax, flat };
 }
 
+// Un lembo infilato finisce subito sopra lo strato a cui è attaccato.
+export const tuckAt = (stay, moved) => stay.findLastIndex((a) => moved.some((b) => sharedEdges(a, b).length)) + 1;
+
 const clean = ({ poly, sheet, color }) => ({ poly, sheet, color });
 
 export function apply(faces, fold) {
@@ -131,8 +134,8 @@ export function apply(faces, fold) {
   const stay = flat.filter((f) => !f.moving).map(clean);
   const moved = flat.filter((f) => f.moving).reverse()
     .map((f) => ({ poly: f.poly.map((q) => reflect(ax, q)), sheet: f.sheet, color: !f.color }));
-  if (fold.tuck) { // subito sopra lo strato a cui il lembo è attaccato
-    const at = stay.findLastIndex((a) => moved.some((b) => sharedEdges(a, b).length)) + 1;
+  if (fold.tuck) {
+    const at = tuckAt(stay, moved);
     return [...stay.slice(0, at), ...moved, ...stay.slice(at)];
   }
   return fold.behind ? [...moved, ...stay] : [...stay, ...moved];

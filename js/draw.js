@@ -1,5 +1,5 @@
 // Disegna una pila di facce in SVG. La piega è una rotazione attorno al suo asse.
-import { split, side, axis, bounds } from './fold.js';
+import { split, tuckAt, side, axis, bounds } from './fold.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 export const el = (tag, attrs = {}) => {
@@ -50,7 +50,9 @@ export function drawFold(g, before, fold, color, t, after) {
     const base = [q[0] - d * ax.n[0], q[1] - d * ax.n[1]];
     return [base[0] + ax.n[0] * d * c * z, base[1] + ax.n[1] * d * c * z];
   }), over ? !f.color : f.color, paper, light));
-  g.replaceChildren(...(fold.behind ? [...moved, ...stay] : [...stay, ...moved]));
+  // Oltre la metà del giro, un lembo da infilare passa sotto gli strati in cima.
+  const at = fold.behind ? 0 : fold.tuck && over ? tuckAt(flat.filter((f) => !f.moving), moving) : stay.length;
+  g.replaceChildren(...stay.slice(0, at), ...moved, ...stay.slice(at));
 }
 
 // Linea tratteggiata e freccia.

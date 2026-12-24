@@ -34,7 +34,9 @@ svg { display: block; }
 #models svg { width: 100%; aspect-ratio: 1; overflow: visible; transition: transform .5s var(--ease); }
 #models span { display: block; margin-top: 1rem; font-weight: 500; }
 @media (hover: hover) { #models a:hover svg { transform: translateY(-6px) rotate(-3deg); } }
-#gallery footer { color: var(--soft); font-size: .9375rem; }
+#gallery footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; color: var(--soft); font-size: .9375rem; }
+#gallery footer a { color: var(--ink); font-weight: 500; text-underline-offset: .2em; text-decoration-thickness: 1px; padding: .5rem 0; margin: -.5rem 0; }
+#gallery footer a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 60rem) { #models { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 34rem) { #models { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; } #models svg { padding: 0 8%; } }
 

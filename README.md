@@ -27,9 +27,11 @@ I test controllano che a ogni passo il foglio non si strappi, non perda carta e 
 npm test
 ```
 
-## Aggiungere un modello
+## Contribuire
 
-Aggiungi una voce in `js/models.js` e lancia i test. Per ora il motore gestisce solo pieghe semplici: niente pieghe rovesciate o schiacciate, quindi niente gru. Usa solo modelli tradizionali, o tuoi.
+Hai provato un modello con la carta e un passo non torna, o non è chiaro? [Apri una segnalazione](https://github.com/gfabbretti8/kami/issues): basta dire quale figura e quale passo.
+
+Per aggiungere un modello, inserisci una voce in `js/models.js`, lancia i test e apri una pull request. Per ora il motore gestisce solo pieghe semplici: niente pieghe rovesciate o schiacciate, quindi niente gru. Usa solo modelli tradizionali, o tuoi.
 
 ## Crediti
 

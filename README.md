@@ -33,6 +33,6 @@ Hai provato un modello con la carta e un passo non torna, o non è chiaro? [Apri
 
 Per aggiungere un modello, inserisci una voce in `js/models.js`, lancia i test e apri una pull request. Per ora il motore gestisce solo pieghe semplici: niente pieghe rovesciate o schiacciate, quindi niente gru. Usa solo modelli tradizionali, o tuoi.
 
-## Crediti
+## Licenza
 
-Carattere: [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), licenza SIL OFL 1.1 (`fonts/OFL.txt`).
+Codice con licenza [MIT](LICENSE). Il carattere ha una licenza a parte:  [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), licenza SIL OFL 1.1 (`fonts/OFL.txt`).

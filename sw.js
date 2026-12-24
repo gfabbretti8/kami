@@ -1,6 +1,6 @@
 // Offline: prova la rete, altrimenti usa la copia salvata.
 const CACHE = 'kami';
-const FILES = ['./', 'style.css', 'js/app.js', 'js/draw.js', 'js/fold.js', 'js/models.js', 'fonts/familjen-grotesk.woff2', 'icon.svg', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'];
+const FILES = ['./', 'style.css', 'js/app.js', 'js/draw.js', 'js/fold.js', 'js/lang.js', 'js/models.js', 'fonts/familjen-grotesk.woff2', 'icon.svg', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

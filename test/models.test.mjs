@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { models } from '../js/models.js';
+import { langs } from '../js/lang.js';
 import { run, split, sharedEdges, area, overlap } from '../js/fold.js';
 
 const close = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-5;
@@ -12,7 +13,7 @@ test('sono dieci, con id unici', () => {
 });
 
 for (const m of models) {
-  test(m.name, () => {
+  test(langs.it.models[m.id].name, () => {
     run(m).steps.forEach((step, i) => step.forEach(({ fold, before, after }) => {
       if (fold.open) return; // è una vista, non una piega
       const at = `passo ${i + 1}`;
@@ -29,5 +30,18 @@ for (const m of models) {
         assert.ok(overlap(a.poly, b.poly) < 1e-5, `${at}: il lembo è bloccato da un altro strato`);
       }));
     }));
+  });
+}
+
+for (const [code, t] of Object.entries(langs)) {
+  test(`testi completi: ${t.label}`, () => {
+    assert.deepEqual(Object.keys(t), Object.keys(langs.it));
+    assert.equal(Object.keys(t.models).length, models.length);
+    for (const m of models) {
+      const w = t.models[m.id];
+      assert.ok(w?.name && w.done, `${code}: ${m.id}`);
+      assert.equal(w.steps.length, m.steps.length, `${code}: ${m.id}`);
+      assert.ok(w.steps.every(Boolean), `${code}: ${m.id}`);
+    }
   });
 }

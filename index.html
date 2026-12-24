@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Kami</title>
 <meta name="description" content="Dieci origami, una piega alla volta. Gratis, senza pubblicità e senza tracciamento.">
-<meta name="theme-color" content="#eceff2">
+<meta name="theme-color" content="#fdefc0">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,24 +19,25 @@
 <main id="gallery">
   <header>
     <h1>Kami</h1>
-    <p>Dieci origami, una piega alla volta.</p>
+    <p data-t="tagline">Dieci origami, una piega alla volta.</p>
+    <div id="langs" role="group" data-label="language"></div>
   </header>
   <ul id="models"></ul>
   <footer>
-    <p>Gratis, senza pubblicità e senza tracciamento. Funziona anche offline.</p>
-    <a href="https://github.com/gfabbretti8/kami">Contribuisci su GitHub</a>
+    <p data-t="about">Gratis, senza pubblicità e senza tracciamento. Funziona anche offline.</p>
+    <a href="https://github.com/gfabbretti8/kami" data-t="contribute">Contribuisci su GitHub</a>
   </footer>
 </main>
 <main id="model" hidden>
   <header>
-    <a href="#" id="back" aria-label="Tutti gli origami"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a href="#" id="back" data-label="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <h1 id="name" tabindex="-1"></h1>
     <p id="count"></p>
   </header>
   <div id="stage"></div>
   <p id="text" aria-live="polite"></p>
-  <nav aria-label="Passaggi">
-    <button id="prev" type="button" aria-label="Passo precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <nav data-label="nav">
+    <button id="prev" type="button" data-label="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="next" type="button"></button>
   </nav>
 </main>

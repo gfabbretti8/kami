@@ -6,6 +6,7 @@ Dieci origami, una piega alla volta. Un sito minimalista: scegli una figura e se
 
 - Gratis, senza pubblicità, senza account, senza cookie e senza tracciamento
 - Nessuna risorsa esterna: la pagina stessa lo vieta con una Content Security Policy
+- In italiano, francese, inglese e spagnolo
 - Funziona offline dopo la prima visita
 - HTML, CSS e JavaScript senza dipendenze e senza build
 
@@ -31,7 +32,7 @@ npm test
 
 Hai provato un modello con la carta e un passo non torna, o non è chiaro? [Apri una segnalazione](https://github.com/gfabbretti8/kami/issues): basta dire quale figura e quale passo.
 
-Per aggiungere un modello, inserisci una voce in `js/models.js`, lancia i test e apri una pull request. Per ora il motore gestisce solo pieghe semplici: niente pieghe rovesciate o schiacciate, quindi niente gru. Usa solo modelli tradizionali, o tuoi.
+Per aggiungere un modello, inserisci le pieghe in `js/models.js` e i testi nelle quattro lingue in `js/lang.js`, lancia i test e apri una pull request. Per ora il motore gestisce solo pieghe semplici: niente pieghe rovesciate o schiacciate, quindi niente gru. Usa solo modelli tradizionali, o tuoi.
 
 ## Licenza
 

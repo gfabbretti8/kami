@@ -16,7 +16,7 @@ function face(poly, colored, paper, light = 1) {
   const c = colored ? paper : WHITE;
   return el('polygon', {
     class: 'face', points: poly.map(pt).join(' '),
-    fill: shade(c, light), stroke: colored ? shade(c, 0.72 * light) : shade([176, 186, 196], light),
+    fill: shade(c, light), stroke: colored ? shade(c, 0.72 * light) : shade([196, 180, 146], light),
   });
 }
 
@@ -104,7 +104,7 @@ function arrow(g, a, c, b, unit, twoWay, tuck) {
 }
 
 export function drawMarks(g, marks = []) {
-  for (const m of marks) g.append(el('circle', { cx: m.x, cy: -m.y, r: m.r, fill: m.light ? '#fff' : '#1b2127' }));
+  for (const m of marks) g.append(el('circle', { cx: m.x, cy: -m.y, r: m.r, fill: m.light ? '#fff' : '#2a2118' }));
 }
 
 // Riquadro quadrato attorno alla figura: [centro x, centro y, lato].

@@ -1,4 +1,5 @@
 import { models } from './models.js';
+import { langs } from './lang.js';
 import { run } from './fold.js';
 import { el, drawFaces, drawHint, drawFold, drawGuide, drawMarks, frame, figure } from './draw.js';
 
@@ -6,10 +7,15 @@ const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const plans = new Map(models.map((m) => [m.id, run(m)]));
 
+// La lingua scelta resta solo su questo dispositivo; altrimenti vale quella del browser.
+const saved = (() => { try { return localStorage.getItem('kami-lang'); } catch { return null; } })();
+let lang = [saved, ...navigator.languages.map((l) => l.slice(0, 2))].find((l) => l && Object.hasOwn(langs, l)) ?? 'en';
+let t = langs[lang];
+
 for (const m of models) {
   const li = document.createElement('li'), a = document.createElement('a'), name = document.createElement('span');
   a.href = `#${m.id}`;
-  name.textContent = m.name;
+  name.dataset.model = m.id;
   a.append(figure(m, plans.get(m.id).final), name);
   li.append(a);
   $('models').append(li);
@@ -19,6 +25,29 @@ const svg = el('svg', { role: 'img' });
 const paper = el('g'), guides = el('g');
 svg.append(paper, guides);
 $('stage').append(svg);
+
+for (const [code, { label }] of Object.entries(langs)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.lang = code;
+  b.textContent = code.toUpperCase();
+  b.setAttribute('aria-label', label);
+  b.addEventListener('click', () => {
+    try { localStorage.setItem('kami-lang', code); } catch { /* memoria non disponibile */ }
+    translate(code);
+  });
+  $('langs').append(b);
+}
+
+function translate(code) {
+  lang = code;
+  t = langs[code];
+  document.documentElement.lang = code;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
+  for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', t[e.dataset.label]);
+  for (const e of document.querySelectorAll('[data-model]')) e.textContent = t.models[e.dataset.model].name;
+  for (const b of $('langs').children) b.setAttribute('aria-pressed', b.lang === code);
+}
 
 let model, plan, step, view, job = 0, last;
 
@@ -60,12 +89,13 @@ function rest() {
 }
 
 function label() {
-  const n = plan.steps.length, done = step === n, s = model.steps[step];
-  $('count').textContent = done ? 'Fatto' : `${step + 1} di ${n}`;
-  $('text').textContent = done ? model.done : (step === 0 ? `Prendi ${model.paper ?? 'un foglio quadrato'}, lato bianco verso di te. ` : '') + s.text;
-  $('next').textContent = done ? 'Ricomincia' : s.folds[0].flip ? 'Gira' : s.folds[0].open ? 'Apri' : s.folds[0].crease ? 'Piega e riapri' : 'Piega';
+  const n = plan.steps.length, done = step === n, words = t.models[model.id];
+  const fold = done ? null : model.steps[step].folds[0];
+  $('count').textContent = done ? t.finished : t.count(step + 1, n);
+  $('text').textContent = done ? words.done : (step === 0 ? `${t[model.paper ?? 'square']} ` : '') + words.steps[step];
+  $('next').textContent = done ? t.restart : fold.flip ? t.flip : fold.open ? t.open : fold.crease ? t.crease : t.fold;
   $('prev').disabled = step === 0;
-  svg.setAttribute('aria-label', done ? `${model.name} finito` : `${model.name}, passo ${step + 1} di ${n}`);
+  svg.setAttribute('aria-label', `${words.name}, ${$('count').textContent}`);
 }
 
 async function animate(i, back, ms) {
@@ -107,9 +137,7 @@ function route() {
   model = models.find((m) => m.id === location.hash.slice(1));
   $('gallery').hidden = !!model;
   $('model').hidden = !model;
-  document.title = model ? `${model.name} · Kami` : 'Kami';
-  // Lo sfondo prende una velatura del colore della carta.
-  document.documentElement.style.setProperty('--ground', model ? `color-mix(in oklab, ${model.color} 16%, #f1f3f5)` : '');
+  document.title = model ? `${t.models[model.id].name} · Kami` : 'Kami';
   if (!model) {
     if (last) document.querySelector(`a[href="#${last}"]`)?.focus();
     last = null;
@@ -117,7 +145,7 @@ function route() {
   }
   last = model.id;
   plan = plans.get(model.id);
-  $('name').textContent = model.name;
+  $('name').textContent = t.models[model.id].name;
   scrollTo(0, 0);
   $('name').focus({ preventScroll: true });
   restart();
@@ -132,6 +160,7 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape') location.hash = '';
 });
 addEventListener('hashchange', route);
+translate(lang);
 route();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

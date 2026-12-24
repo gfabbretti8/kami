@@ -86,7 +86,7 @@ async function animate(i, back, ms) {
 
 async function go(back) {
   const n = plan.steps.length;
-  if (back ? step === 0 : step === n) { if (!back) unfold(); return; }
+  if (back ? step === 0 : step === n) { if (!back) restart(); return; }
   job++;
   rest(); // se un'animazione era in corso, la conclude
   const i = back ? step - 1 : step;
@@ -95,16 +95,10 @@ async function go(back) {
   if (await animate(i, back, 700)) rest();
 }
 
-// Il modello finito si riapre fino a tornare un foglio.
-async function unfold() {
-  const n = plan.steps.length;
+// Riparte dal foglio aperto.
+function restart() {
+  job++;
   step = 0;
-  label();
-  if (!still.matches) {
-    setView(frame(plan.final));
-    const ms = 1100 / plan.steps.flat().length;
-    for (let i = n - 1; i >= 0; i--) if (!(await animate(i, true, ms))) return;
-  }
   rest();
 }
 
@@ -126,7 +120,7 @@ function route() {
   $('name').textContent = model.name;
   scrollTo(0, 0);
   $('name').focus({ preventScroll: true });
-  unfold();
+  restart();
 }
 
 $('next').addEventListener('click', () => go(false));

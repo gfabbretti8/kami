@@ -13,7 +13,7 @@ export const langs = {
     models: {
       tulipano: { name: 'Tulipano', done: 'Infilaci sotto uno stelo di carta verde.', steps: [
         'Porta l’angolo in basso su quello in alto.',
-        'Piega in su i due angoli laterali: sono i petali.'] },
+        'Piega in su i due angoli laterali, partendo dal centro del bordo in basso: sono i petali.'] },
       cane: { name: 'Cane', done: 'Disegna gli occhi e il naso.', steps: [
         'Porta l’angolo in alto su quello in basso.',
         'Piega in giù i due angoli laterali: sono le orecchie.',
@@ -21,7 +21,7 @@ export const langs = {
       gatto: { name: 'Gatto', done: 'Disegna gli occhi, il naso e i baffi.', steps: [
         'Porta l’angolo in basso su quello in alto.',
         'Piega in giù la punta in alto.',
-        'Piega in su i due angoli laterali: sono le orecchie.',
+        'Piega in su i due angoli laterali, partendo dal centro del bordo in basso: sono le orecchie.',
         'Gira il foglio.'] },
       gelato: { name: 'Gelato', done: 'Colora il gelato del tuo gusto preferito.', steps: [
         'Piega a metà in verticale, poi riapri. La riga ti farà da guida.',
@@ -79,7 +79,7 @@ export const langs = {
     models: {
       tulipano: { name: 'Tulipe', done: 'Glissez dessous une tige en papier vert.', steps: [
         'Amenez le coin du bas sur celui du haut.',
-        'Pliez vers le haut les deux coins latéraux : ce sont les pétales.'] },
+        'Pliez vers le haut les deux coins latéraux, à partir du milieu du bord inférieur : ce sont les pétales.'] },
       cane: { name: 'Chien', done: 'Dessinez les yeux et la truffe.', steps: [
         'Amenez le coin du haut sur celui du bas.',
         'Pliez vers le bas les deux coins latéraux : ce sont les oreilles.',
@@ -87,7 +87,7 @@ export const langs = {
       gatto: { name: 'Chat', done: 'Dessinez les yeux, le nez et les moustaches.', steps: [
         'Amenez le coin du bas sur celui du haut.',
         'Pliez la pointe du haut vers le bas.',
-        'Pliez vers le haut les deux coins latéraux : ce sont les oreilles.',
+        'Pliez vers le haut les deux coins latéraux, à partir du milieu du bord inférieur : ce sont les oreilles.',
         'Retournez le pliage.'] },
       gelato: { name: 'Glace', done: 'Coloriez la glace selon votre parfum préféré.', steps: [
         'Pliez en deux à la verticale, puis dépliez. Le pli vous servira de guide.',
@@ -145,7 +145,7 @@ export const langs = {
     models: {
       tulipano: { name: 'Tulip', done: 'Slip a green paper stem underneath.', steps: [
         'Bring the bottom corner up to the top corner.',
-        'Fold the two side corners up: these are the petals.'] },
+        'Fold the two side corners up, starting from the middle of the bottom edge: these are the petals.'] },
       cane: { name: 'Dog', done: 'Draw the eyes and nose.', steps: [
         'Bring the top corner down to the bottom corner.',
         'Fold the two side corners down: these are the ears.',
@@ -153,7 +153,7 @@ export const langs = {
       gatto: { name: 'Cat', done: 'Draw the eyes, nose and whiskers.', steps: [
         'Bring the bottom corner up to the top corner.',
         'Fold the top tip down.',
-        'Fold the two side corners up: these are the ears.',
+        'Fold the two side corners up, starting from the middle of the bottom edge: these are the ears.',
         'Turn the paper over.'] },
       gelato: { name: 'Ice cream', done: 'Colour it in as your favourite flavour.', steps: [
         'Fold in half vertically, then unfold. The crease will be your guide.',
@@ -211,7 +211,7 @@ export const langs = {
     models: {
       tulipano: { name: 'Tulipán', done: 'Ponle debajo un tallo de papel verde.', steps: [
         'Lleva la esquina de abajo hasta la de arriba.',
-        'Dobla hacia arriba las dos esquinas laterales: son los pétalos.'] },
+        'Dobla hacia arriba las dos esquinas laterales, desde el centro del borde de abajo: son los pétalos.'] },
       cane: { name: 'Perro', done: 'Dibuja los ojos y la nariz.', steps: [
         'Lleva la esquina de arriba hasta la de abajo.',
         'Dobla hacia abajo las dos esquinas laterales: son las orejas.',
@@ -219,7 +219,7 @@ export const langs = {
       gatto: { name: 'Gato', done: 'Dibuja los ojos, la nariz y los bigotes.', steps: [
         'Lleva la esquina de abajo hasta la de arriba.',
         'Dobla hacia abajo la punta de arriba.',
-        'Dobla hacia arriba las dos esquinas laterales: son las orejas.',
+        'Dobla hacia arriba las dos esquinas laterales, desde el centro del borde de abajo: son las orejas.',
         'Dale la vuelta al papel.'] },
       gelato: { name: 'Helado', done: 'Coloréalo de tu sabor favorito.', steps: [
         'Dobla por la mitad en vertical y desdobla. La línea te servirá de guía.',

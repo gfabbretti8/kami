@@ -14,6 +14,8 @@ const both = (from, to, more = {}) => [1, -1].map((s) => ({
   from: [from[0] * s, from[1]], to: [to[0] * s, to[1]], ...more,
   ...(more.pick && { pick: [more.pick[0] * s, more.pick[1]] }),
 }));
+// Dove arriva l'angolo (1, 0) girando attorno al centro del bordo: la piega parte esattamente da lì.
+const around = (deg) => [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
 const flip = { flip: true };
 const dot = (x, y, r = 0.035) => ({ x, y, r });
 
@@ -22,7 +24,7 @@ export const models = [
     id: 'tulipano', color: '#e0457b', sheet: diamond,
     steps: [
       { folds: [f([0, -1], [0, 1])] },
-      { folds: both([1, 0], [0.5, 0.97]) },
+      { folds: both([1, 0], around(62)) },
     ],
   },
   {
@@ -39,7 +41,7 @@ export const models = [
     steps: [
       { folds: [f([0, -1], [0, 1])] },
       { folds: [f([0, 1], [0, 0.24])] },
-      { folds: both([1, 0], [0.46, 0.93]) },
+      { folds: both([1, 0], around(63)) },
       { folds: [flip] },
     ],
     marks: [dot(-0.21, 0.4), dot(0.21, 0.4), dot(0, 0.27, 0.028)],

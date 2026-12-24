@@ -33,6 +33,20 @@ for (const m of models) {
   });
 }
 
+// Una piega fatta uguale a destra e a sinistra deve lasciare un foglio simmetrico:
+// altrimenti la seconda ha preso dentro anche un pezzo della prima.
+test('le pieghe doppie sono simmetriche', () => {
+  const key = (sheet, s) => sheet.map(([x, y]) => [x * s, y].map((v) => (Math.round(v * 1e4) / 1e4 + 0).toFixed(4)).join()).sort().join(' ');
+  const wrong = [];
+  for (const m of models) run(m).steps.forEach((step, i) => {
+    const [a, b] = step.map((x) => x.fold);
+    if (!b || Math.abs(a.from[0] + b.from[0]) > 1e-9 || Math.abs(a.from[1] - b.from[1]) > 1e-9) return;
+    const sheets = step.at(-1).after.map((f) => f.sheet), set = new Set(sheets.map((x) => key(x, 1)));
+    if (!sheets.every((x) => set.has(key(x, -1)))) wrong.push(`${m.id}, passo ${i + 1}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
 for (const [code, t] of Object.entries(langs)) {
   test(`testi completi: ${t.label}`, () => {
     assert.deepEqual(Object.keys(t), Object.keys(langs.it));

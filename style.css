@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url(fonts/familjen-grotesk.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --ground: #eceff2;
+  --ink: #1b2127;
+  --soft: #55606b;
+  --paper: var(--ink);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.45 'Familjen Grotesk', sans-serif; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--ink); color: var(--ground); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+h1 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+h1:focus { outline: none; }
+svg { display: block; }
+
+/* Galleria */
+#gallery { max-width: 76rem; margin: auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem) 2.5rem; }
+#gallery h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+#gallery header p { color: var(--soft); font-size: 1.1875rem; margin-top: .5rem; }
+#models {
+  list-style: none; padding: 0;
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+#models a { display: block; color: inherit; text-decoration: none; text-align: center; }
+#models svg { width: 100%; aspect-ratio: 1; overflow: visible; transition: transform .5s var(--ease); }
+#models span { display: block; margin-top: 1rem; font-weight: 500; }
+@media (hover: hover) { #models a:hover svg { transform: translateY(-6px) rotate(-3deg); } }
+#gallery footer { color: var(--soft); font-size: .9375rem; }
+@media (max-width: 60rem) { #models { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 34rem) { #models { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; } #models svg { padding: 0 8%; } }
+
+/* Istruzioni */
+#model {
+  height: 100vh; height: 100dvh; min-height: 30rem;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+}
+#model header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+#model h1 { font-size: 1.25rem; }
+#count { justify-self: end; color: var(--soft); font-variant-numeric: tabular-nums; padding-right: .5rem; }
+#back { justify-self: start; }
+#back, #prev { width: 3rem; height: 3rem; display: grid; place-items: center; color: inherit; border-radius: 50%; }
+#model header svg, nav svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#stage { display: grid; place-items: center; min-height: 0; padding: 1rem 0; }
+#stage svg { width: 100%; height: 100%; max-width: 44rem; overflow: visible; }
+#text { min-height: 4.35em; max-width: 30rem; margin: 0 auto; text-align: center; text-wrap: balance; font-size: 1.25rem; display: grid; place-content: center; }
+nav { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1rem; }
+nav::after { content: ''; width: 3rem; } /* tiene il pulsante principale al centro */
+button { font: inherit; border: 0; background: none; cursor: pointer; }
+#next { background: var(--ink); color: #fff; font-weight: 600; font-size: 1.125rem; min-width: 11rem; height: 3.25rem; padding: 0 1.75rem; border-radius: 1.625rem; transition: background .2s; }
+#prev:disabled { opacity: .25; cursor: default; }
+@media (hover: hover) { #next:hover { background: #38424c; } #back:hover, #prev:not(:disabled):hover { background: rgb(27 33 39 / .08); } }
+@media (max-height: 30rem) { #text { min-height: 2.9em; font-size: 1.0625rem; } #stage { padding: 0; } #model { min-height: 20rem; } }
+
+/* Carta */
+.face { stroke-linejoin: round; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.guide { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.fold { stroke-dasharray: 7 6; }
+.behind { stroke-dasharray: 10 5 1 5; }
+.head { fill: var(--ink); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }

@@ -1,7 +1,7 @@
-// Motore di piegatura piatta.
-// Un foglio è una pila di facce (dal basso verso l'alto). Ogni faccia ricorda
-// dove sta ora (poly) e dove stava sul foglio aperto (sheet).
-// Ogni piega è un asse: quello che porta il punto `from` sul punto `to`.
+// Flat-folding engine.
+// A sheet is a stack of faces, bottom to top. Each face remembers where it is
+// now (poly) and where it was on the open sheet (sheet).
+// Every fold is an axis: the one that brings point `from` onto point `to`.
 
 const EPS = 1e-7;
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -10,7 +10,7 @@ export function axis({ from, to }) {
   const d = Math.hypot(from[0] - to[0], from[1] - to[1]);
   return { p: lerp(from, to, 0.5), n: [(from[0] - to[0]) / d, (from[1] - to[1]) / d] };
 }
-// Distanza con segno: positiva dalla parte che si muove.
+// Signed distance: positive on the side that moves.
 export const side = (ax, q) => (q[0] - ax.p[0]) * ax.n[0] + (q[1] - ax.p[1]) * ax.n[1];
 export const reflect = (ax, q) => {
   const d = 2 * side(ax, q);
@@ -37,7 +37,7 @@ function half(face, ax, sign) {
   return poly.length > 2 && area(poly) > 1e-6 ? { ...face, poly, sheet } : null;
 }
 
-// Tratti di bordo in comune sul foglio aperto, con la posizione attuale in a e in b.
+// Edges shared on the open sheet, with their current position in a and in b.
 export function sharedEdges(a, b) {
   const out = [];
   for (let i = 0; i < a.sheet.length; i++) {
@@ -59,7 +59,7 @@ export function sharedEdges(a, b) {
   return out;
 }
 
-// Area in comune tra due poligoni convessi.
+// Overlapping area of two convex polygons.
 export function overlap(a, b) {
   const s = Math.sign(b.reduce((t, p, i) => { const q = b[(i + 1) % b.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0));
   let poly = a;
@@ -85,8 +85,8 @@ export const inside = (poly, q) => {
   return !(pos && neg);
 };
 
-// Divide la pila in facce ferme e facce che si muovono.
-// Con `top`, si muove solo il lembo in cima sotto il punto `pick`, più ciò che gli è attaccato.
+// Splits the stack into faces that stay and faces that move.
+// With `top`, only the top layers under point `pick` move, plus whatever is attached to them.
 export function split(faces, fold) {
   const ax = axis(fold);
   const parts = faces.map((f) => ({ f, stay: half(f, ax, -1), move: half(f, ax, 1) }));
@@ -94,7 +94,7 @@ export function split(faces, fold) {
   if (fold.top) {
     const q = fold.pick ?? lerp(fold.from, fold.to, 0.04);
     const seeds = chosen.filter((p) => inside(p.move.poly, q)).slice(-fold.top);
-    if (!seeds.length) throw new Error('nessun lembo sotto il punto scelto');
+    if (!seeds.length) throw new Error('no flap under the picked point');
     const seen = new Set(seeds), queue = [...seeds];
     while (queue.length) {
       const a = queue.pop();
@@ -102,7 +102,7 @@ export function split(faces, fold) {
         if (seen.has(b)) continue;
         const joined = sharedEdges(a.move, b.move)
           .some(([s, e]) => Math.abs(side(ax, s[0])) > 1e-6 || Math.abs(side(ax, e[0])) > 1e-6);
-        // Chi solleva uno strato solleva anche quelli appoggiati sopra.
+        // Lifting a layer also lifts the ones resting on it.
         const above = fold.behind ? parts.indexOf(b) < parts.indexOf(a) : parts.indexOf(b) > parts.indexOf(a);
         if (joined || (above && overlap(a.move.poly, b.move.poly) > 1e-5)) { seen.add(b); queue.push(b); }
       }
@@ -110,7 +110,7 @@ export function split(faces, fold) {
     chosen = chosen.filter((p) => seen.has(p));
   }
   const set = new Set(chosen);
-  // `flat` è la pila tagliata lungo la piega ma non ancora piegata.
+  // `flat` is the stack cut along the crease but not folded yet.
   const flat = [];
   for (const p of parts) {
     if (!set.has(p)) { flat.push({ ...p.f, moving: false }); continue; }
@@ -120,7 +120,7 @@ export function split(faces, fold) {
   return { ax, flat };
 }
 
-// Un lembo infilato finisce subito sopra lo strato a cui è attaccato.
+// A tucked flap ends up right above the layer it is attached to.
 export const tuckAt = (stay, moved) => stay.findLastIndex((a) => moved.some((b) => sharedEdges(a, b).length)) + 1;
 
 const clean = ({ poly, sheet, color }) => ({ poly, sheet, color });
@@ -141,13 +141,13 @@ export function apply(faces, fold) {
   return fold.behind ? [...moved, ...stay] : [...stay, ...moved];
 }
 
-// Le ali viste dall'alto: le due metà senza la striscia centrale, accostate.
+// The wings seen from above: both halves side by side, without the centre strip.
 const wings = (faces, w) => faces.flatMap((f) => [1, -1].map((s) => {
   const h = half(f, { p: [s * w, 0], n: [s, 0] }, 1);
   return h && { ...h, poly: h.poly.map(([x, y]) => [x - s * w, y]) };
 })).filter(Boolean);
 
-// Tutti gli stati di un modello: states[passo][piega].
+// Every state of a model: steps[step][fold].
 export function run(model) {
   let faces = open(model.sheet);
   const ends = [];

@@ -1,4 +1,4 @@
-// Tutti i testi del sito. Ogni lingua ha le stesse voci e, per ogni modello, gli stessi passi.
+// All the text on the site. Every language has the same keys and, for each model, the same steps.
 export const langs = {
   it: {
     label: 'Italiano',
@@ -11,44 +11,44 @@ export const langs = {
     square: 'Prendi un foglio quadrato, lato bianco verso di te.',
     a4: 'Prendi un foglio A4, lato bianco verso di te.',
     models: {
-      tulipano: { name: 'Tulipano', done: 'Infilaci sotto uno stelo di carta verde.', steps: [
+      tulip: { name: 'Tulipano', done: 'Infilaci sotto uno stelo di carta verde.', steps: [
         'Porta l’angolo in basso su quello in alto.',
         'Piega in su i due angoli laterali, partendo dal centro del bordo in basso: sono i petali.'] },
-      cane: { name: 'Cane', done: 'Disegna gli occhi e il naso.', steps: [
+      dog: { name: 'Cane', done: 'Disegna gli occhi e il naso.', steps: [
         'Porta l’angolo in alto su quello in basso.',
         'Piega in giù i due angoli laterali: sono le orecchie.',
         'Piega dietro la punta in basso.'] },
-      gatto: { name: 'Gatto', done: 'Disegna gli occhi, il naso e i baffi.', steps: [
+      cat: { name: 'Gatto', done: 'Disegna gli occhi, il naso e i baffi.', steps: [
         'Porta l’angolo in basso su quello in alto.',
         'Piega in giù la punta in alto.',
         'Piega in su i due angoli laterali, partendo dal centro del bordo in basso: sono le orecchie.',
         'Gira il foglio.'] },
-      gelato: { name: 'Gelato', done: 'Colora il gelato del tuo gusto preferito.', steps: [
+      'ice-cream': { name: 'Gelato', done: 'Colora il gelato del tuo gusto preferito.', steps: [
         'Piega a metà in verticale, poi riapri. La riga ti farà da guida.',
         'Porta i due bordi in basso sulla riga centrale.',
         'Piega dietro la punta in alto.'] },
-      pinguino: { name: 'Pinguino', done: 'Disegna gli occhi.', steps: [
+      penguin: { name: 'Pinguino', done: 'Disegna gli occhi.', steps: [
         'Piega verso l’interno i due angoli laterali: sono le ali.',
         'Piega in giù la punta in alto: è la testa.',
         'Piega dietro la punta in basso.'] },
-      balena: { name: 'Balena', done: 'Disegna l’occhio.', steps: [
+      whale: { name: 'Balena', done: 'Disegna l’occhio.', steps: [
         'Piega a metà in orizzontale, poi riapri. La riga ti farà da guida.',
         'Porta i due bordi a sinistra sulla riga centrale.',
         'Piega la punta a destra sopra i due lembi.',
         'Piega a metà, dal basso verso l’alto.',
         'Piega in su la punta a sinistra: è la coda.'] },
-      bicchiere: { name: 'Bicchiere', done: 'Aprilo premendo sui lati. Con carta da forno puoi berci davvero.', steps: [
+      cup: { name: 'Bicchiere', done: 'Aprilo premendo sui lati. Con carta da forno puoi berci davvero.', steps: [
         'Porta l’angolo in basso su quello in alto.',
         'Porta l’angolo sinistro sul bordo destro: il lato in alto del lembo dev’essere orizzontale.',
         'Fai lo stesso con l’angolo destro.',
         'Piega in giù solo il primo strato in alto e infilalo nella tasca, sotto i due lembi.',
         'Piega dietro l’altro strato.'] },
-      cuore: { name: 'Cuore', done: 'Scrivi un messaggio sul retro e regalalo.', steps: [
+      heart: { name: 'Cuore', done: 'Scrivi un messaggio sul retro e regalalo.', steps: [
         'Porta l’angolo in alto al centro del foglio.',
         'Porta l’angolo in basso sul bordo in alto.',
         'Piega in su i due lati, lungo la linea centrale.',
         'Piega dietro le due punte in alto e i due angoli laterali.'] },
-      aereo: { name: 'Aereo', done: 'Impugnalo da sotto e lancialo.', steps: [
+      plane: { name: 'Aereo', done: 'Impugnalo da sotto e lancialo.', steps: [
         'Piega a metà in verticale, poi riapri. La riga ti farà da guida.',
         'Porta i due angoli in alto sulla riga centrale.',
         'Porta di nuovo i due bordi obliqui sulla riga centrale.',
@@ -56,7 +56,7 @@ export const langs = {
         'Piega la prima ala verso destra, lasciando una striscia da impugnare.',
         'Piega l’altra ala dietro, allo stesso modo.',
         'Apri le ali e guardalo dall’alto.'] },
-      elmo: { name: 'Elmo', done: 'Con un foglio di giornale quadrato puoi indossarlo.', steps: [
+      helmet: { name: 'Elmo', done: 'Con un foglio di giornale quadrato puoi indossarlo.', steps: [
         'Porta l’angolo in alto su quello in basso.',
         'Porta i due angoli laterali sulla punta in basso.',
         'Piega in su i due lembi, fino alla punta in alto.',
@@ -77,44 +77,44 @@ export const langs = {
     square: 'Prenez une feuille carrée, côté blanc vers vous.',
     a4: 'Prenez une feuille A4, côté blanc vers vous.',
     models: {
-      tulipano: { name: 'Tulipe', done: 'Glissez dessous une tige en papier vert.', steps: [
+      tulip: { name: 'Tulipe', done: 'Glissez dessous une tige en papier vert.', steps: [
         'Amenez le coin du bas sur celui du haut.',
         'Pliez vers le haut les deux coins latéraux, à partir du milieu du bord inférieur : ce sont les pétales.'] },
-      cane: { name: 'Chien', done: 'Dessinez les yeux et la truffe.', steps: [
+      dog: { name: 'Chien', done: 'Dessinez les yeux et la truffe.', steps: [
         'Amenez le coin du haut sur celui du bas.',
         'Pliez vers le bas les deux coins latéraux : ce sont les oreilles.',
         'Pliez la pointe du bas vers l’arrière.'] },
-      gatto: { name: 'Chat', done: 'Dessinez les yeux, le nez et les moustaches.', steps: [
+      cat: { name: 'Chat', done: 'Dessinez les yeux, le nez et les moustaches.', steps: [
         'Amenez le coin du bas sur celui du haut.',
         'Pliez la pointe du haut vers le bas.',
         'Pliez vers le haut les deux coins latéraux, à partir du milieu du bord inférieur : ce sont les oreilles.',
         'Retournez le pliage.'] },
-      gelato: { name: 'Glace', done: 'Coloriez la glace selon votre parfum préféré.', steps: [
+      'ice-cream': { name: 'Glace', done: 'Coloriez la glace selon votre parfum préféré.', steps: [
         'Pliez en deux à la verticale, puis dépliez. Le pli vous servira de guide.',
         'Amenez les deux bords du bas sur le pli central.',
         'Pliez la pointe du haut vers l’arrière.'] },
-      pinguino: { name: 'Pingouin', done: 'Dessinez les yeux.', steps: [
+      penguin: { name: 'Pingouin', done: 'Dessinez les yeux.', steps: [
         'Pliez vers l’intérieur les deux coins latéraux : ce sont les ailes.',
         'Pliez la pointe du haut vers le bas : c’est la tête.',
         'Pliez la pointe du bas vers l’arrière.'] },
-      balena: { name: 'Baleine', done: 'Dessinez l’œil.', steps: [
+      whale: { name: 'Baleine', done: 'Dessinez l’œil.', steps: [
         'Pliez en deux à l’horizontale, puis dépliez. Le pli vous servira de guide.',
         'Amenez les deux bords de gauche sur le pli central.',
         'Pliez la pointe de droite par-dessus les deux rabats.',
         'Pliez en deux, de bas en haut.',
         'Pliez la pointe de gauche vers le haut : c’est la queue.'] },
-      bicchiere: { name: 'Gobelet', done: 'Ouvrez-le en appuyant sur les côtés. En papier sulfurisé, on peut vraiment y boire.', steps: [
+      cup: { name: 'Gobelet', done: 'Ouvrez-le en appuyant sur les côtés. En papier sulfurisé, on peut vraiment y boire.', steps: [
         'Amenez le coin du bas sur celui du haut.',
         'Amenez le coin gauche sur le bord droit : le haut du rabat doit être horizontal.',
         'Faites de même avec le coin droit.',
         'Pliez vers le bas la première couche du haut seulement et glissez-la dans la poche, sous les deux rabats.',
         'Pliez l’autre couche vers l’arrière.'] },
-      cuore: { name: 'Cœur', done: 'Écrivez un message au dos et offrez-le.', steps: [
+      heart: { name: 'Cœur', done: 'Écrivez un message au dos et offrez-le.', steps: [
         'Amenez le coin du haut au centre de la feuille.',
         'Amenez le coin du bas sur le bord du haut.',
         'Pliez les deux côtés vers le haut, le long de la ligne centrale.',
         'Pliez vers l’arrière les deux pointes du haut et les deux coins latéraux.'] },
-      aereo: { name: 'Avion', done: 'Tenez-le par-dessous et lancez-le.', steps: [
+      plane: { name: 'Avion', done: 'Tenez-le par-dessous et lancez-le.', steps: [
         'Pliez en deux à la verticale, puis dépliez. Le pli vous servira de guide.',
         'Amenez les deux coins du haut sur le pli central.',
         'Amenez encore les deux bords obliques sur le pli central.',
@@ -122,7 +122,7 @@ export const langs = {
         'Pliez la première aile vers la droite, en laissant une bande pour le tenir.',
         'Pliez l’autre aile vers l’arrière, de la même façon.',
         'Ouvrez les ailes et regardez-le d’en haut.'] },
-      elmo: { name: 'Casque', done: 'Avec une feuille de journal carrée, vous pouvez le porter.', steps: [
+      helmet: { name: 'Casque', done: 'Avec une feuille de journal carrée, vous pouvez le porter.', steps: [
         'Amenez le coin du haut sur celui du bas.',
         'Amenez les deux coins latéraux sur la pointe du bas.',
         'Pliez les deux rabats vers le haut, jusqu’à la pointe du haut.',
@@ -143,44 +143,44 @@ export const langs = {
     square: 'Take a square sheet, white side facing you.',
     a4: 'Take an A4 sheet, white side facing you.',
     models: {
-      tulipano: { name: 'Tulip', done: 'Slip a green paper stem underneath.', steps: [
+      tulip: { name: 'Tulip', done: 'Slip a green paper stem underneath.', steps: [
         'Bring the bottom corner up to the top corner.',
         'Fold the two side corners up, starting from the middle of the bottom edge: these are the petals.'] },
-      cane: { name: 'Dog', done: 'Draw the eyes and nose.', steps: [
+      dog: { name: 'Dog', done: 'Draw the eyes and nose.', steps: [
         'Bring the top corner down to the bottom corner.',
         'Fold the two side corners down: these are the ears.',
         'Fold the bottom tip behind.'] },
-      gatto: { name: 'Cat', done: 'Draw the eyes, nose and whiskers.', steps: [
+      cat: { name: 'Cat', done: 'Draw the eyes, nose and whiskers.', steps: [
         'Bring the bottom corner up to the top corner.',
         'Fold the top tip down.',
         'Fold the two side corners up, starting from the middle of the bottom edge: these are the ears.',
         'Turn the paper over.'] },
-      gelato: { name: 'Ice cream', done: 'Colour it in as your favourite flavour.', steps: [
+      'ice-cream': { name: 'Ice cream', done: 'Colour it in as your favourite flavour.', steps: [
         'Fold in half vertically, then unfold. The crease will be your guide.',
         'Bring the two lower edges to the centre crease.',
         'Fold the top tip behind.'] },
-      pinguino: { name: 'Penguin', done: 'Draw the eyes.', steps: [
+      penguin: { name: 'Penguin', done: 'Draw the eyes.', steps: [
         'Fold the two side corners in: these are the wings.',
         'Fold the top tip down: this is the head.',
         'Fold the bottom tip behind.'] },
-      balena: { name: 'Whale', done: 'Draw the eye.', steps: [
+      whale: { name: 'Whale', done: 'Draw the eye.', steps: [
         'Fold in half horizontally, then unfold. The crease will be your guide.',
         'Bring the two left edges to the centre crease.',
         'Fold the right tip over the two flaps.',
         'Fold in half, from bottom to top.',
         'Fold the left tip up: this is the tail.'] },
-      bicchiere: { name: 'Cup', done: 'Press the sides to open it. Made from baking paper, it really holds a drink.', steps: [
+      cup: { name: 'Cup', done: 'Press the sides to open it. Made from baking paper, it really holds a drink.', steps: [
         'Bring the bottom corner up to the top corner.',
         'Bring the left corner to the right edge: the top of the flap should be level.',
         'Do the same with the right corner.',
         'Fold down only the first layer at the top and tuck it into the pocket, under the two flaps.',
         'Fold the other layer behind.'] },
-      cuore: { name: 'Heart', done: 'Write a message on the back and give it away.', steps: [
+      heart: { name: 'Heart', done: 'Write a message on the back and give it away.', steps: [
         'Bring the top corner to the centre of the sheet.',
         'Bring the bottom corner to the top edge.',
         'Fold the two sides up along the centre line.',
         'Fold the two top tips and the two side corners behind.'] },
-      aereo: { name: 'Plane', done: 'Hold it from below and throw.', steps: [
+      plane: { name: 'Plane', done: 'Hold it from below and throw.', steps: [
         'Fold in half vertically, then unfold. The crease will be your guide.',
         'Bring the two top corners to the centre crease.',
         'Bring the two slanted edges to the centre crease again.',
@@ -188,7 +188,7 @@ export const langs = {
         'Fold the first wing to the right, leaving a strip to hold.',
         'Fold the other wing behind in the same way.',
         'Open the wings and look at it from above.'] },
-      elmo: { name: 'Helmet', done: 'Use a square sheet of newspaper and you can wear it.', steps: [
+      helmet: { name: 'Helmet', done: 'Use a square sheet of newspaper and you can wear it.', steps: [
         'Bring the top corner down to the bottom corner.',
         'Bring the two side corners to the bottom tip.',
         'Fold the two flaps up to the top tip.',
@@ -209,44 +209,44 @@ export const langs = {
     square: 'Toma una hoja cuadrada, con el lado blanco hacia ti.',
     a4: 'Toma una hoja A4, con el lado blanco hacia ti.',
     models: {
-      tulipano: { name: 'Tulipán', done: 'Ponle debajo un tallo de papel verde.', steps: [
+      tulip: { name: 'Tulipán', done: 'Ponle debajo un tallo de papel verde.', steps: [
         'Lleva la esquina de abajo hasta la de arriba.',
         'Dobla hacia arriba las dos esquinas laterales, desde el centro del borde de abajo: son los pétalos.'] },
-      cane: { name: 'Perro', done: 'Dibuja los ojos y la nariz.', steps: [
+      dog: { name: 'Perro', done: 'Dibuja los ojos y la nariz.', steps: [
         'Lleva la esquina de arriba hasta la de abajo.',
         'Dobla hacia abajo las dos esquinas laterales: son las orejas.',
         'Dobla la punta de abajo hacia atrás.'] },
-      gatto: { name: 'Gato', done: 'Dibuja los ojos, la nariz y los bigotes.', steps: [
+      cat: { name: 'Gato', done: 'Dibuja los ojos, la nariz y los bigotes.', steps: [
         'Lleva la esquina de abajo hasta la de arriba.',
         'Dobla hacia abajo la punta de arriba.',
         'Dobla hacia arriba las dos esquinas laterales, desde el centro del borde de abajo: son las orejas.',
         'Dale la vuelta al papel.'] },
-      gelato: { name: 'Helado', done: 'Coloréalo de tu sabor favorito.', steps: [
+      'ice-cream': { name: 'Helado', done: 'Coloréalo de tu sabor favorito.', steps: [
         'Dobla por la mitad en vertical y desdobla. La línea te servirá de guía.',
         'Lleva los dos bordes de abajo hasta la línea central.',
         'Dobla la punta de arriba hacia atrás.'] },
-      pinguino: { name: 'Pingüino', done: 'Dibuja los ojos.', steps: [
+      penguin: { name: 'Pingüino', done: 'Dibuja los ojos.', steps: [
         'Dobla hacia dentro las dos esquinas laterales: son las alas.',
         'Dobla hacia abajo la punta de arriba: es la cabeza.',
         'Dobla la punta de abajo hacia atrás.'] },
-      balena: { name: 'Ballena', done: 'Dibuja el ojo.', steps: [
+      whale: { name: 'Ballena', done: 'Dibuja el ojo.', steps: [
         'Dobla por la mitad en horizontal y desdobla. La línea te servirá de guía.',
         'Lleva los dos bordes de la izquierda hasta la línea central.',
         'Dobla la punta de la derecha sobre las dos solapas.',
         'Dobla por la mitad, de abajo hacia arriba.',
         'Dobla hacia arriba la punta de la izquierda: es la cola.'] },
-      bicchiere: { name: 'Vaso', done: 'Ábrelo presionando los lados. Con papel de horno puedes beber de verdad.', steps: [
+      cup: { name: 'Vaso', done: 'Ábrelo presionando los lados. Con papel de horno puedes beber de verdad.', steps: [
         'Lleva la esquina de abajo hasta la de arriba.',
         'Lleva la esquina izquierda hasta el borde derecho: la parte de arriba de la solapa debe quedar horizontal.',
         'Haz lo mismo con la esquina derecha.',
         'Dobla hacia abajo solo la primera capa de arriba y métela en el bolsillo, bajo las dos solapas.',
         'Dobla la otra capa hacia atrás.'] },
-      cuore: { name: 'Corazón', done: 'Escribe un mensaje detrás y regálalo.', steps: [
+      heart: { name: 'Corazón', done: 'Escribe un mensaje detrás y regálalo.', steps: [
         'Lleva la esquina de arriba hasta el centro de la hoja.',
         'Lleva la esquina de abajo hasta el borde de arriba.',
         'Dobla los dos lados hacia arriba, por la línea central.',
         'Dobla hacia atrás las dos puntas de arriba y las dos esquinas laterales.'] },
-      aereo: { name: 'Avión', done: 'Sujétalo por debajo y lánzalo.', steps: [
+      plane: { name: 'Avión', done: 'Sujétalo por debajo y lánzalo.', steps: [
         'Dobla por la mitad en vertical y desdobla. La línea te servirá de guía.',
         'Lleva las dos esquinas de arriba hasta la línea central.',
         'Lleva otra vez los dos bordes inclinados hasta la línea central.',
@@ -254,7 +254,7 @@ export const langs = {
         'Dobla la primera ala hacia la derecha, dejando una tira para sujetarlo.',
         'Dobla la otra ala hacia atrás, de la misma manera.',
         'Abre las alas y míralo desde arriba.'] },
-      elmo: { name: 'Casco', done: 'Con una hoja de periódico cuadrada puedes ponértelo.', steps: [
+      helmet: { name: 'Casco', done: 'Con una hoja de periódico cuadrada puedes ponértelo.', steps: [
         'Lleva la esquina de arriba hasta la de abajo.',
         'Lleva las dos esquinas laterales hasta la punta de abajo.',
         'Dobla las dos solapas hacia arriba, hasta la punta de arriba.',

@@ -1,4 +1,4 @@
-// Offline: prova la rete, altrimenti usa la copia salvata.
+// Offline support: try the network first, fall back to the saved copy.
 const CACHE = 'kami';
 const FILES = ['./', 'style.css', 'js/app.js', 'js/draw.js', 'js/fold.js', 'js/lang.js', 'js/models.js', 'fonts/familjen-grotesk.woff2', 'icon.svg', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'];
 

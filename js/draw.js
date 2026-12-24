@@ -1,4 +1,4 @@
-// Disegna una pila di facce in SVG. La piega è una rotazione attorno al suo asse.
+// Draws a stack of faces as SVG. A fold is a rotation around its axis.
 import { split, tuckAt, side, axis, bounds } from './fold.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -25,13 +25,13 @@ export function drawFaces(g, faces, color) {
   g.replaceChildren(...faces.map((f) => face(f.poly, f.color, paper)));
 }
 
-// Il foglio fermo, con in evidenza il solo strato da muovere.
+// The sheet at rest, with only the layer to move highlighted.
 export function drawHint(g, faces, fold, color) {
   const paper = rgb(color);
   g.replaceChildren(...split(faces, fold).flat.map((f) => face(f.poly, f.color, paper, f.moving ? 0.86 : 1)));
 }
 
-// Un fotogramma della piega: t va da 0 (fermo) a 1 (piegato).
+// One frame of a fold: t goes from 0 (at rest) to 1 (folded).
 export function drawFold(g, before, fold, color, t, after) {
   const paper = rgb(color);
   if (fold.open) {
@@ -52,18 +52,18 @@ export function drawFold(g, before, fold, color, t, after) {
   let moving = flat.filter((f) => f.moving);
   if (over) moving = moving.reverse();
   const moved = moving.map((f) => face(f.poly.map((q) => {
-    const d = side(ax, q), z = 1 + 0.22 * d * lift; // un po' di prospettiva
+    const d = side(ax, q), z = 1 + 0.22 * d * lift; // a touch of perspective
     const base = [q[0] - d * ax.n[0], q[1] - d * ax.n[1]];
     return [base[0] + ax.n[0] * d * c * z, base[1] + ax.n[1] * d * c * z];
   }), over ? !f.color : f.color, paper, light));
-  // Oltre la metà del giro, un lembo da infilare passa sotto gli strati in cima.
+  // Past the halfway point, a flap being tucked goes under the top layers.
   const at = fold.behind ? 0 : fold.tuck && over ? tuckAt(flat.filter((f) => !f.moving), moving) : stay.length;
   g.replaceChildren(...stay.slice(0, at), ...moved, ...stay.slice(at));
-  // In trasparenza, il contorno del lembo che si infila.
+  // The outline of the hidden flap, showing through.
   if (fold.tuck && over) g.append(...moved.map((m) => el('polygon', { class: 'guide ghost', points: m.getAttribute('points') })));
 }
 
-// Linea tratteggiata e freccia.
+// Dashed crease line and arrow.
 export function drawGuide(g, before, fold, unit) {
   if (fold.open) return;
   if (fold.flip) {
@@ -85,7 +85,7 @@ export function drawGuide(g, before, fold, unit) {
   }
   const a = [fold.from[0], -fold.from[1]], b = [fold.to[0], -fold.to[1]];
   const dx = b[0] - a[0], dy = b[1] - a[1];
-  const bow = (a[0] + b[0] < -1e-6 ? -1 : 1) * 0.28; // simmetrica a destra e a sinistra
+  const bow = (a[0] + b[0] < -1e-6 ? -1 : 1) * 0.28; // mirrored left and right
   arrow(g, a, [(a[0] + b[0]) / 2 - dy * bow, (a[1] + b[1]) / 2 + dx * bow], b, unit, fold.crease, fold.tuck);
 }
 
@@ -98,7 +98,7 @@ function arrow(g, a, c, b, unit, twoWay, tuck) {
   };
   const end = tip(b, c), start = twoWay ? tip(a, c) : a;
   if (!tuck) return g.append(el('path', { class: 'guide', d: `M${start} Q${c} ${end}` }));
-  // Oltre la piega la freccia passa dentro il modello: tratteggiata.
+  // Past the crease the arrow goes inside the model, so it is dotted.
   const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], c1 = mid(start, c), c2 = mid(c, end), m = mid(c1, c2);
   g.append(el('path', { class: 'guide', d: `M${start} Q${c1} ${m}` }), el('path', { class: 'guide ghost', d: `M${m} Q${c2} ${end}` }));
 }
@@ -107,7 +107,7 @@ export function drawMarks(g, marks = []) {
   for (const m of marks) g.append(el('circle', { cx: m.x, cy: -m.y, r: m.r, fill: m.light ? '#fff' : '#2a2118' }));
 }
 
-// Riquadro quadrato attorno alla figura: [centro x, centro y, lato].
+// Square frame around the figure: [centre x, centre y, side].
 export function frame(faces, pad = 1.25) {
   const [x0, y0, x1, y1] = bounds(faces);
   return [(x0 + x1) / 2, -(y0 + y1) / 2, Math.max(x1 - x0, y1 - y0) * pad];
@@ -117,7 +117,7 @@ export function figure(model, faces) {
   const pts = faces.flatMap((f) => f.poly), r = ((model.turn ?? 0) * Math.PI) / 180;
   const spun = [{ poly: pts.map(([x, y]) => [x * Math.cos(r) + y * Math.sin(r), y * Math.cos(r) - x * Math.sin(r)]) }];
   const [cx, cy] = frame(spun), [x0, y0, x1, y1] = bounds(spun);
-  // Stesso ingombro visivo per figure larghe e alte.
+  // Same visual size for wide and tall figures.
   const s = Math.max(x1 - x0, y1 - y0, Math.sqrt((x1 - x0) * (y1 - y0)) * 1.12) * 1.02;
   const svg = el('svg', { viewBox: `${cx - s / 2} ${cy - s / 2} ${s} ${s}`, 'aria-hidden': 'true' });
   const g = el('g', { transform: `rotate(${model.turn ?? 0})` }), paper = el('g');

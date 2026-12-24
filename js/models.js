@@ -1,34 +1,34 @@
-// I dieci modelli, dal più facile al più impegnativo. I testi sono in lang.js.
-// Coordinate: y verso l'alto. Si parte con il lato bianco verso di te.
-// from → to: il punto che si muove e dove arriva. behind: piega dietro.
-// top: solo i primi N strati sotto il punto che si muove. tuck: infila il lembo sotto quelli in cima.
-// open: apre le ali, con la striscia centrale larga `open`, a partire dalla forma del passo `like`.
-// crease: piega e riapri. flip: gira il foglio.
+// The ten models, from easiest to hardest. Their text is in lang.js.
+// Coordinates: y points up. The sheet starts white side up.
+// from → to: the point that moves and where it lands. behind: mountain fold.
+// top: only the first N layers under the moving point. tuck: slips the flap under the top layers.
+// open: opens the wings, starting from the shape of step `like`; `open` is half the width of the centre strip.
+// crease: fold and unfold. flip: turn the paper over.
 
 const R = Math.SQRT2 - 1;
 const diamond = [[0, 1], [-1, 0], [0, -1], [1, 0]];
 const a4 = [[-Math.SQRT1_2, 1], [-Math.SQRT1_2, -1], [Math.SQRT1_2, -1], [Math.SQRT1_2, 1]];
 const f = (from, to, more) => ({ from, to, ...more });
-// La stessa piega a destra e a sinistra.
+// The same fold on the right and on the left.
 const both = (from, to, more = {}) => [1, -1].map((s) => ({
   from: [from[0] * s, from[1]], to: [to[0] * s, to[1]], ...more,
   ...(more.pick && { pick: [more.pick[0] * s, more.pick[1]] }),
 }));
-// Dove arriva l'angolo (1, 0) girando attorno al centro del bordo: la piega parte esattamente da lì.
+// Where corner (1, 0) lands when turned around the middle of the edge, so the crease starts exactly there.
 const around = (deg) => [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
 const flip = { flip: true };
 const dot = (x, y, r = 0.035) => ({ x, y, r });
 
 export const models = [
   {
-    id: 'tulipano', color: '#e0457b', sheet: diamond,
+    id: 'tulip', color: '#e0457b', sheet: diamond,
     steps: [
       { folds: [f([0, -1], [0, 1])] },
       { folds: both([1, 0], around(62)) },
     ],
   },
   {
-    id: 'cane', color: '#a8693d', sheet: diamond,
+    id: 'dog', color: '#a8693d', sheet: diamond,
     steps: [
       { folds: [f([0, 1], [0, -1])] },
       { folds: both([1, 0], [0.62, -0.72]) },
@@ -37,7 +37,7 @@ export const models = [
     marks: [dot(-0.2, -0.32), dot(0.2, -0.32), dot(0, -0.55, 0.06)],
   },
   {
-    id: 'gatto', color: '#ef8a22', sheet: diamond,
+    id: 'cat', color: '#ef8a22', sheet: diamond,
     steps: [
       { folds: [f([0, -1], [0, 1])] },
       { folds: [f([0, 1], [0, 0.24])] },
@@ -47,7 +47,7 @@ export const models = [
     marks: [dot(-0.21, 0.4), dot(0.21, 0.4), dot(0, 0.27, 0.028)],
   },
   {
-    id: 'gelato', color: '#d9a05b', sheet: diamond,
+    id: 'ice-cream', color: '#d9a05b', sheet: diamond,
     steps: [
       { folds: [f([1, 0], [-1, 0], { crease: true })] },
       { folds: both([1, 0], [0, R]) },
@@ -55,7 +55,7 @@ export const models = [
     ],
   },
   {
-    id: 'pinguino', color: '#2f4a7d', sheet: diamond,
+    id: 'penguin', color: '#2f4a7d', sheet: diamond,
     steps: [
       { folds: both([1, 0], [0.24, -0.2]) },
       { folds: [f([0, 1], [0, 0.2])] },
@@ -64,7 +64,7 @@ export const models = [
     marks: [{ ...dot(-0.11, 0.49, 0.03), light: true }, { ...dot(0.11, 0.49, 0.03), light: true }],
   },
   {
-    id: 'balena', color: '#2f86d1', sheet: diamond,
+    id: 'whale', color: '#2f86d1', sheet: diamond,
     steps: [
       { folds: [f([0, -1], [0, 1], { crease: true })] },
       { folds: [f([0, 1], [R, 0]), f([0, -1], [R, 0])] },
@@ -75,7 +75,7 @@ export const models = [
     marks: [dot(0.2, 0.2)],
   },
   {
-    id: 'bicchiere', color: '#1f9e8f', sheet: diamond,
+    id: 'cup', color: '#1f9e8f', sheet: diamond,
     steps: [
       { folds: [f([0, -1], [0, 1])] },
       { folds: [f([-1, 0], [R, 1 - R])] },
@@ -85,7 +85,7 @@ export const models = [
     ],
   },
   {
-    id: 'cuore', color: '#d92f3a', sheet: diamond,
+    id: 'heart', color: '#d92f3a', sheet: diamond,
     steps: [
       { folds: [f([0, 1], [0, 0])] },
       { folds: [f([0, -1], [0, 0.5])] },
@@ -94,7 +94,7 @@ export const models = [
     ],
   },
   {
-    id: 'aereo', color: '#6b57c8', sheet: a4, paper: 'a4', turn: 38,
+    id: 'plane', color: '#6b57c8', sheet: a4, paper: 'a4', turn: 38,
     steps: [
       { folds: [f([Math.SQRT1_2, 0], [-Math.SQRT1_2, 0], { crease: true })] },
       { folds: both([Math.SQRT1_2, 1], [0, 1 - Math.SQRT1_2]) },
@@ -106,7 +106,7 @@ export const models = [
     ],
   },
   {
-    id: 'elmo', color: '#3c8c4e', sheet: diamond,
+    id: 'helmet', color: '#3c8c4e', sheet: diamond,
     steps: [
       { folds: [f([0, 1], [0, -1])] },
       { folds: both([1, 0], [0, -1]) },

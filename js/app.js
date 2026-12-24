@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const plans = new Map(models.map((m) => [m.id, run(m)]));
 
-// La lingua scelta resta solo su questo dispositivo; altrimenti vale quella del browser.
+// The chosen language stays on this device; otherwise the browser's language is used.
 const saved = (() => { try { return localStorage.getItem('kami-lang'); } catch { return null; } })();
 let lang = [saved, ...navigator.languages.map((l) => l.slice(0, 2))].find((l) => l && Object.hasOwn(langs, l)) ?? 'en';
 let t = langs[lang];
@@ -33,7 +33,7 @@ for (const [code, { label }] of Object.entries(langs)) {
   b.textContent = code.toUpperCase();
   b.setAttribute('aria-label', label);
   b.addEventListener('click', () => {
-    try { localStorage.setItem('kami-lang', code); } catch { /* memoria non disponibile */ }
+    try { localStorage.setItem('kami-lang', code); } catch { /* storage not available */ }
     translate(code);
   });
   $('langs').append(b);
@@ -56,7 +56,7 @@ const setView = (v) => { view = v; svg.setAttribute('viewBox', `${v[0] - v[2] / 
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 
-// Esegue `paint` da 0 a 1. Restituisce false se nel frattempo è partita un'altra animazione.
+// Runs `paint` from 0 to 1. Resolves to false if another animation started in the meantime.
 function play(id, ms, paint) {
   if (still.matches) { paint(1); return Promise.resolve(id === job); }
   return new Promise((done) => {
@@ -72,7 +72,7 @@ function play(id, ms, paint) {
   });
 }
 
-// Mostra il foglio fermo all'inizio del passo.
+// Shows the sheet at rest at the start of the step.
 function rest() {
   const n = plan.steps.length, done = step === n;
   drawFaces(paper, startOf(step), model.color);
@@ -118,14 +118,14 @@ async function go(back) {
   const n = plan.steps.length;
   if (back ? step === 0 : step === n) { if (!back) restart(); return; }
   job++;
-  rest(); // se un'animazione era in corso, la conclude
+  rest(); // finishes any animation still running
   const i = back ? step - 1 : step;
   step += back ? -1 : 1;
   label();
   if (await animate(i, back, 700)) rest();
 }
 
-// Riparte dal foglio aperto.
+// Starts over from the open sheet.
 function restart() {
   job++;
   step = 0;

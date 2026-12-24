@@ -1,6 +1,6 @@
 import { models } from './models.js';
 import { run } from './fold.js';
-import { el, drawFaces, drawFold, drawGuide, drawMarks, frame, figure } from './draw.js';
+import { el, drawFaces, drawHint, drawFold, drawGuide, drawMarks, frame, figure } from './draw.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +51,8 @@ function rest() {
   guides.replaceChildren();
   if (done) drawMarks(guides, model.marks);
   else {
+    const [{ fold }, more] = plan.steps[step];
+    if (!more && (fold.top || fold.tuck)) drawHint(paper, startOf(step), fold, model.color);
     const box = svg.getBoundingClientRect(), unit = view[2] / Math.min(box.width, box.height);
     for (const { fold } of plan.steps[step]) drawGuide(guides, startOf(step), fold, unit);
   }
@@ -72,7 +74,7 @@ async function animate(i, back, ms) {
   const from = view, to = frame(startOf(back ? i : i + 1));
   const seq = back ? [...folds].reverse() : folds;
   for (const [k, { fold, before, after }] of seq.entries()) {
-    const ok = await play(id, ms * (fold.crease ? 1.6 : 1), (t) => {
+    const ok = await play(id, ms * (fold.tuck ? 2.6 : fold.crease ? 1.6 : 1), (t) => {
       const turn = fold.crease ? 1 - Math.abs(1 - 2 * t) : back ? 1 - t : t;
       drawFold(paper, before, fold, model.color, turn, after);
       setView(mix(from, to, (k + t) / seq.length));

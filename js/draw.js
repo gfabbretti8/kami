@@ -25,6 +25,12 @@ export function drawFaces(g, faces, color) {
   g.replaceChildren(...faces.map((f) => face(f.poly, f.color, paper)));
 }
 
+// Il foglio fermo, con in evidenza il solo strato da muovere.
+export function drawHint(g, faces, fold, color) {
+  const paper = rgb(color);
+  g.replaceChildren(...split(faces, fold).flat.map((f) => face(f.poly, f.color, paper, f.moving ? 0.86 : 1)));
+}
+
 // Un fotogramma della piega: t va da 0 (fermo) a 1 (piegato).
 export function drawFold(g, before, fold, color, t, after) {
   const paper = rgb(color);
@@ -53,6 +59,8 @@ export function drawFold(g, before, fold, color, t, after) {
   // Oltre la metà del giro, un lembo da infilare passa sotto gli strati in cima.
   const at = fold.behind ? 0 : fold.tuck && over ? tuckAt(flat.filter((f) => !f.moving), moving) : stay.length;
   g.replaceChildren(...stay.slice(0, at), ...moved, ...stay.slice(at));
+  // In trasparenza, il contorno del lembo che si infila.
+  if (fold.tuck && over) g.append(...moved.map((m) => el('polygon', { class: 'guide ghost', points: m.getAttribute('points') })));
 }
 
 // Linea tratteggiata e freccia.
@@ -78,10 +86,10 @@ export function drawGuide(g, before, fold, unit) {
   const a = [fold.from[0], -fold.from[1]], b = [fold.to[0], -fold.to[1]];
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const bow = (a[0] + b[0] < -1e-6 ? -1 : 1) * 0.28; // simmetrica a destra e a sinistra
-  arrow(g, a, [(a[0] + b[0]) / 2 - dy * bow, (a[1] + b[1]) / 2 + dx * bow], b, unit, fold.crease);
+  arrow(g, a, [(a[0] + b[0]) / 2 - dy * bow, (a[1] + b[1]) / 2 + dx * bow], b, unit, fold.crease, fold.tuck);
 }
 
-function arrow(g, a, c, b, unit, twoWay) {
+function arrow(g, a, c, b, unit, twoWay, tuck) {
   const tip = (p, from) => {
     const d = Math.hypot(p[0] - from[0], p[1] - from[1]), u = [(p[0] - from[0]) / d, (p[1] - from[1]) / d];
     const l = 11 * unit, w = 5 * unit, k = [p[0] - u[0] * l, p[1] - u[1] * l];
@@ -89,7 +97,10 @@ function arrow(g, a, c, b, unit, twoWay) {
     return [p[0] - u[0] * l * 0.8, p[1] - u[1] * l * 0.8];
   };
   const end = tip(b, c), start = twoWay ? tip(a, c) : a;
-  g.append(el('path', { class: 'guide', d: `M${start} Q${c} ${end}` }));
+  if (!tuck) return g.append(el('path', { class: 'guide', d: `M${start} Q${c} ${end}` }));
+  // Oltre la piega la freccia passa dentro il modello: tratteggiata.
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], c1 = mid(start, c), c2 = mid(c, end), m = mid(c1, c2);
+  g.append(el('path', { class: 'guide', d: `M${start} Q${c1} ${m}` }), el('path', { class: 'guide ghost', d: `M${m} Q${c2} ${end}` }));
 }
 
 export function drawMarks(g, marks = []) {
